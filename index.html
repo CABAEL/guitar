@@ -4,22 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Guitar</title>
-<link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Lobster&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Old+Standard+TT:wght@400;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--bg:#f3e9da;--ink:#3b2119;--card:#fffaf1;--line:#d6bf9c;--accent:#8b5a24;--on:#fffaf1}
-@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#1e130e;--ink:#f3e6d0;--card:#322018;--line:#604434;--accent:#dcaa58;--on:#2a1710}}
+:root{color-scheme:light;--bg:#f2f2f2;--ink:#111;--card:#fff;--line:#c4c4c4;--accent:#222;--on:#fff}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#111;--ink:#eee;--card:#1e1e1e;--line:#444;--accent:#e5e5e5;--on:#111}}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Courier Prime","Courier New",monospace}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Old Standard TT",Georgia,serif}
 main{max-width:1000px;margin:auto;padding:20px 16px}
-header{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap}
-h1{margin:0;font:400 3rem/1.1 Lobster,Georgia,cursive}
-#now{font:400 2.2rem Lobster,Georgia,cursive;color:var(--accent)}
 canvas{display:block;width:100%;height:clamp(220px,52vh,320px);margin:14px 0;border-radius:6px 26px 26px 6px;touch-action:none;cursor:crosshair}
 #pads{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}
 button,select{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:6px 10px;cursor:pointer}
 button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--accent)}
-.pad{font:400 1.6rem Lobster,Georgia,cursive}
-.pad small{display:block;font:0.75rem "Courier Prime",monospace;opacity:.75}
+.pad{font:700 1.45rem "Old Standard TT",Georgia,serif}
+.pad small{display:block;font:0.75rem "Old Standard TT",Georgia,serif;opacity:.75}
 .pad.on,button.wait{background:var(--accent);color:var(--on)}
 details{margin-top:20px;border-top:1px solid var(--line);padding-top:10px}
 summary{cursor:pointer;font-weight:700}
@@ -36,8 +33,6 @@ summary{padding:8px 0}
 footer{text-align:center;margin-top:24px;padding:12px 0 env(safe-area-inset-bottom,0px);border-top:1px solid var(--line)}
 @media(max-width:600px){
 main{padding:12px 10px}
-h1{font-size:2.2rem}
-#now{font-size:1.6rem}
 #pads{grid-template-columns:repeat(5,1fr);gap:6px}
 .pad{padding:6px 2px;font-size:1.3rem}
 .pad small{display:none}
@@ -45,26 +40,23 @@ h1{font-size:2.2rem}
 #vol,#sus{width:180px}
 }
 @media(max-height:500px){
-header p,main>p:first-of-type{display:none}
 main{padding-top:6px}
 canvas{height:62vh;min-height:190px;margin:6px 0}
 }
 fieldset{border:1px solid var(--line);border-radius:6px;margin:12px 0 0;display:flex;gap:8px 24px;flex-wrap:wrap;align-items:center}
-legend{font:400 1.3rem Lobster,Georgia,cursive}
+legend{font:700 1.2rem "Old Standard TT",Georgia,serif}
 fieldset input[type=range]{width:180px}
 #wrap{position:relative}
 #start{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:max-content;max-width:90%;font-weight:700;background:var(--accent);color:var(--on);box-shadow:0 0 0 6px #0006}
 .ctl{text-align:center;font-size:.85rem}
 .knob{--v:0;width:64px;height:64px;margin:0 auto 4px;border-radius:50%;position:relative;cursor:ns-resize;touch-action:none;background:conic-gradient(from 225deg,var(--accent) calc(var(--v)*270deg),var(--line) 0 270deg,transparent 0)}
-.knob::before{content:"";position:absolute;inset:7px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#8a5c42,#2c1710 70%);box-shadow:0 2px 4px #0007}
-.knob::after{content:"";position:absolute;left:30.5px;top:11px;width:3px;height:17px;border-radius:2px;background:#f4ead2;transform-origin:50% 21px;transform:rotate(calc(var(--v)*270deg - 135deg))}
+.knob::before{content:"";position:absolute;inset:7px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#666,#111 70%);box-shadow:0 2px 4px #0007}
+.knob::after{content:"";position:absolute;left:30.5px;top:11px;width:3px;height:17px;border-radius:2px;background:#fff;transform-origin:50% 21px;transform:rotate(calc(var(--v)*270deg - 135deg))}
 .knob:focus-visible{outline:3px solid var(--accent)}
 </style>
 </head>
 <body>
 <main>
-<header><h1>Guitar</h1><div id="now" aria-live="polite">Open strings</div></header>
-<p>Pick a chord by key or button, then swipe across the strings. Tap a string to pick it.</p>
 <div id="wrap"><canvas id="neck" aria-label="Guitar strings"></canvas><button id="start">Click or tap to turn on sound</button></div>
 <div id="ctrl">
 <button data-act="down">Strum down</button><button data-act="up">Strum up</button>
@@ -219,24 +211,24 @@ function draw(t){
   const r=devicePixelRatio||1;
   if(W!==cv.clientWidth||H!==cv.clientHeight||cv.width!==Math.round(W*r)){W=cv.clientWidth; H=cv.clientHeight; cv.width=Math.round(W*r); cv.height=H*r;}
   cx.setTransform(r,0,0,r,0,0);
-  cx.fillStyle="#3b2119"; cx.fillRect(0,0,W,H);
+  cx.fillStyle="#222"; cx.fillRect(0,0,W,H);
   const nut=42, fw=(W*.66-nut)/5;
-  cx.fillStyle="#efe6cf"; cx.fillRect(nut-6,0,6,H);
-  cx.fillStyle="#b9a062"; for(let n=1;n<=5;n++) cx.fillRect(nut+n*fw,0,3,H);
-  cx.fillStyle="#140c0a"; cx.beginPath(); cx.arc(W*.84,H/2,Math.min(105,W*.14),0,7); cx.fill();
-  cx.strokeStyle="#c89b4f"; cx.lineWidth=5; cx.stroke();
-  cx.textAlign="center"; cx.textBaseline="middle"; cx.font='bold 14px "Courier Prime",monospace';
+  cx.fillStyle="#eee"; cx.fillRect(nut-6,0,6,H);
+  cx.fillStyle="#888"; for(let n=1;n<=5;n++) cx.fillRect(nut+n*fw,0,3,H);
+  cx.fillStyle="#000"; cx.beginPath(); cx.arc(W*.84,H/2,Math.min(105,W*.14),0,7); cx.fill();
+  cx.strokeStyle="#999"; cx.lineWidth=5; cx.stroke();
+  cx.textAlign="center"; cx.textBaseline="middle"; cx.font='bold 14px "Old Standard TT",Georgia,serif';
   for(let i=0;i<6;i++){
     const y=sy(i), a=amp[i];
-    cx.strokeStyle=i<4?"#d8b878":"#dfe6ea"; cx.lineWidth=4.5-i*.65;
+    cx.strokeStyle=i<4?"#bbb":"#e8e8e8"; cx.lineWidth=4.5-i*.65;
     cx.beginPath(); cx.moveTo(nut,y); cx.quadraticCurveTo(W/2,y+a*2*Math.sin(t/12+i),W,y); cx.stroke();
     amp[i]=a>.2?a*.94:0;
     const f=fret(i);
-    cx.fillStyle="#f4ead2"; cx.fillText(f==="x"?"×":NAMES[i],18,y);
+    cx.fillStyle="#fff"; cx.fillText(f==="x"?"×":NAMES[i],18,y);
     if(f>0){
       const x=nut+(f-.5)*fw;
       cx.beginPath(); cx.arc(x,y,13,0,7); cx.fill();
-      cx.fillStyle="#3b2119"; cx.fillText(f,x,y);
+      cx.fillStyle="#222"; cx.fillText(f,x,y);
     }
   }
   requestAnimationFrame(draw);
@@ -295,7 +287,7 @@ knobs.forEach(k=>{
 // Chords, pads and settings
 const keyName=c=>c?c.replace(/^(Key|Digit)/,"").replace("Arrow","Arrow ").replace("Backquote","`"):"none";
 function setChord(c){
-  chord=c; $("now").textContent=c||"Open strings";
+  chord=c;
   document.querySelectorAll(".pad").forEach(b=>b.classList.toggle("on",b.dataset.c===c));
 }
 function el(tag,text,onclick){const e=document.createElement(tag); e.textContent=text; if(onclick)e.onclick=onclick; return e;}
